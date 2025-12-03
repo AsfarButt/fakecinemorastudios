@@ -1,0 +1,346 @@
+/* Base page styles */
+body {
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Background section wrapping everything */
+.background-container-image {
+    position: relative;
+    min-height: 100vh;
+    width: 100%;
+    background-image: url(/Images/bg6.jpg);
+    background-size: cover;          /* scales nicely on all screens */
+    background-position: center top;
+    background-repeat: no-repeat;
+    background-color: #000;          /* below the image stays dark */
+}
+
+/* Header bar */
+.header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    position: relative;
+
+    position: absolute;
+    top: 30px;
+    max-width: 1100px;
+    border: transparent;
+    background-color: #333333;
+    border-radius: 999px;
+    padding: 10px 0 10px 25px;
+    box-shadow: 0 0 0 2px #111;
+}
+
+/* Logo text */
+.CinemoraStudios {
+    margin: 0 45px 0 0;
+    font-size: 20px;
+    color: #f5f5f5;
+    font-weight: 600;
+    white-space: nowrap;
+}
+
+.CinemoraStudios a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Nav list */
+.list1container {
+    display: flex;
+    align-items: center;
+    flex: 1;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    gap: 55px;
+}
+
+.list1container li {
+    white-space: nowrap;
+}
+
+.list1container li a {
+    font-size: 16px;
+    color: #f5f5f5;
+    text-decoration: none;
+    font-weight: 500;
+    padding-bottom: 2px;
+}
+
+/* Contact button in nav */
+.contact-item {
+    margin-left: auto;
+    margin-right: 0;
+}
+
+.list1container li .Contact {
+    border: 1px solid #f5f5f5;
+    padding: 10px 32px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, #2a3cff 0%, #3456ff 40%, #1a22ff 100%);
+    color: #000;
+    font-weight: 600;
+}
+
+.list1container li .Contact:hover {
+    color: white;
+    filter: brightness(1.1);
+}
+
+/* Hide logo text on narrow screens to give nav more room */
+@media (max-width: 700px) {
+    .CinemoraStudios {
+        display: none;
+    }
+}
+
+/* HERO LAYOUT ---------------------------------------------------- */
+
+.hero {
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+/* responsive spacing using viewport units */
+.content-box {
+    padding-top: 18vh;
+    padding-left: 8vw;
+    padding-right: 4vw;
+    max-width: 600px;
+    color: #ffffff;
+}
+
+.supporting-text {
+    font-family: System Bold;
+    color: white;
+    font-size: 18px;
+    line-height: 25px;
+    margin-top: 16px;
+    max-width: 32rem;
+}
+
+.Mono {
+    font-family: "Lust-Didone";
+    color: white;
+    line-height: 1.2;
+    font-size: 30px;
+    font-weight: 400;
+    margin-bottom: 32px;
+}
+
+.Welcome-to {
+    font-size: 50px;
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 0 8px 0;
+    display: flex;
+    justify-content: flex-start;
+    font-family: "Coolvetica";
+    align-items: center;
+    letter-spacing: 4px;
+}
+
+/* hero buttons wrapper */
+.hero-buttons {
+    margin-top: 32px;
+    display: flex;
+    gap: 24px;
+}
+
+/* CTA buttons ---------------------------------------------------- */
+
+.View-P,
+.Contact-P {
+    border-radius: 12px;
+    background: linear-gradient(90deg, #2a3cff 0%, #3456ff 40%, #1a22ff 100%);
+    border: solid 1px white;
+    padding: 15px 40px;
+    font-weight: 600;
+    color: #ffffff;
+    cursor: pointer;
+    position: relative;
+    z-index: 1;
+}
+
+/* glowing gradient border */
+.View-P::before,
+.Contact-P::before {
+    content: "";
+    position: absolute;
+    inset: -2px;
+    background: linear-gradient(
+        45deg,
+        #FF0000,
+        #FF7300,
+        #48FF00,
+        #00FFD5,
+        #002BFF,
+        #FF00C3,
+        #FF0000
+    );
+    background-size: 600%;
+    filter: blur(8px);
+    z-index: -1;
+    border-radius: inherit;
+    opacity: 0;
+    transition: opacity 0.3s ease-in-out;
+    animation: glowing 20s linear infinite;
+}
+
+/* slightly different glow tone for Contact-P if you like */
+.Contact-P::before {
+    background: linear-gradient(
+        45deg,
+        #6e6969,
+        #FF7300,
+        #48FF00,
+        #00FFD5,
+        #002BFF,
+        #FF00C3,
+        #FF0000
+    );
+}
+
+@keyframes glowing {
+    0%   { background-position: 0 0; }
+    50%  { background-position: 400% 0; }
+    100% { background-position: 0 0; }
+}
+
+.View-P:hover::before,
+.Contact-P:hover::before {
+    opacity: 1;
+}
+
+.View-P:active,
+.Contact-P:active {
+    color: #000;
+    font-weight: bold;
+}
+
+.View-P:active::before,
+.Contact-P:active::before {
+    opacity: 0.6;
+}
+
+/* CAROUSEL ------------------------------------------------------- */
+
+.carousel {
+    margin-top: 120px;
+    width: 100%;
+    display: flex;
+    overflow-x: auto;
+    justify-content: center;
+}
+
+.carousel::-webkit-scrollbar {
+    display: none;
+}
+
+.group {
+    position: relative;
+    width: 90%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0;
+    animation: spin 25s infinite linear;
+}
+
+.card {
+    width: 180px;
+    height: 90px;
+    padding: 1em;
+    background: transparent;
+    font-size: 10px;
+    text-align: center;
+    align-content: center;
+}
+
+@keyframes spin {
+    from { transform: translateX(0); }
+    to   { transform: translateX(-50%); }
+}
+
+.carousel:hover .group {
+    animation-play-state: paused;
+}
+
+/* PORTFOLIO & TESTIMONIALS -------------------------------------- */
+
+.Our-Portfolio,
+.Testimonials {
+    margin: 60px 8vw 16px;
+    color: #000;
+}
+
+.Real-Estate,
+.Coaches,
+.Resturants {
+    margin-left: 9vw;
+}
+
+.review1,
+.review2 {
+    margin: 8px 8vw;
+}
+
+/* FOOTER --------------------------------------------------------- */
+
+footer {
+    padding: 40px 8vw;
+    background: #f2f2f2;
+}
+
+.All-Rights,
+.Follow-us {
+    margin: 4px 0;
+}
+
+/* RESPONSIVE HERO TWEAKS ---------------------------------------- */
+
+@media (max-width: 992px) {
+    .content-box {
+        padding-top: 15vh;
+        padding-left: 6vw;
+        padding-right: 6vw;
+    }
+}
+
+@media (max-width: 600px) {
+    .hero {
+        text-align: center;
+        align-items: center;
+    }
+
+    .content-box {
+        padding-top: 12vh;
+        padding-left: 5vw;
+        padding-right: 5vw;
+    }
+
+    .Welcome-to {
+        justify-content: center;
+        font-size: 40px;
+    }
+
+    .Mono,
+    .supporting-text {
+        text-align: center;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+        flex-direction: column;
+        align-items: center;
+    }
+}
